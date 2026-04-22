@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Task Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <h2>TaskFlow</h2>
+      </div>
+
+      <nav class="menu">
+        <ul>
+          <li><a href="#">Dashboard</a></li>
+          <li><a href="#">My Tasks</a></li>
+          <li><a href="#">Completed</a></li>
+          <li><a href="#">Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Header -->
+      <header class="topbar">
+        <h1>Smart Task Dashboard</h1>
+        <p>Manage your daily productivity</p>
+      </header>
+
+      <!-- Summary Cards -->
+      <section class="summary">
+        <div class="card">
+          <h3>Total Tasks</h3>
+          <p id="totalTask">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Completed</h3>
+          <p id="completedTask">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Pending</h3>
+          <p id="pendingTask">0</p>
+        </div>
+      </section>
+
+      <!-- Add Task -->
+      <section class="task-form">
+        <h2>Add New Task</h2>
+
+        <form id="taskForm">
+          <input 
+            type="text" 
+            id="taskInput" 
+            placeholder="Enter task..." 
+            required
+          />
+
+          <select id="priority">
+            <option value="Low">Low Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="High">High Priority</option>
+          </select>
+
+          <button type="submit" id="submitBtn">Add Task</button>
+        </form>
+      </section>
+
+      <!-- Search -->
+      <section class="search-box">
+        <input 
+          type="text" 
+          id="searchTask" 
+          placeholder="Search task..."
+        />
+      </section>
+
+      <!-- Task List -->
+      <section class="task-list">
+        <h2>My Tasks</h2>
+
+        <div id="taskContainer">
+          
+        
+
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
