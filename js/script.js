@@ -13,6 +13,8 @@ const totalTask = document.getElementById('totalTask');
 const completedTask = document.getElementById('completedTask');
 const pendingTask = document.getElementById('pendingTask');
 
+const BASE_URL = 'https://jsonplaceholder.typicode.com/todos?_limit=5';
+
 let tasks = [];
 let editId = null;
 
@@ -29,6 +31,8 @@ taskForm.addEventListener('submit', function(e){
 
     taskForm.reset();
 });
+
+
 
 
 
@@ -107,3 +111,53 @@ function toggleComplete(id){
     });
     renderTask();
 }
+
+
+// async function fetchTasks() {
+//     try {
+//         const response = await fetch(BASE_URL);
+//         const data = await response.json();
+
+//         tasks = data.map(task => {
+//             return {
+//                 id: task.id,
+//                 title: task.title,
+//                 priority: 'Medium',
+//                 completed: task.completed
+//             };
+//         });
+
+//         renderTask();
+//         updateSummary();
+
+//     } catch (error) {
+//         console.log('Failed fetch tasks:', error);
+//     }
+// }
+
+function updateSummary() {
+    totalTask.textContent = tasks.length;
+
+    const completed = tasks.filter(task => task.completed).length;
+    completedTask.textContent = completed;
+
+    const pending = tasks.length - completed;
+    pendingTask.textContent = pending;
+}
+
+
+// async function addTask(title) {
+//     const response = await fetch(BASE_URL,{
+//         method: 'POST',
+//         headers:{
+//             'Content-Type': 'application/json'
+//         },
+//         body:JSON.stringify({
+//             title: title,
+//             completed: false
+//         })
+//     });
+//     return await response.json();
+
+// }
+// fetchTasks();
